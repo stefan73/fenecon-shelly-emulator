@@ -32,6 +32,15 @@ Der aktuelle Stand ist ein funktionierender Proof of Concept:
 - Leistung und Energie werden in FENECON angezeigt
 - Fallback-AP und `captive_portal` fuer die ESPHome-Erstkonfiguration sind aktiv
 - die eigentliche Shelly-Emulation laeuft nur bei aktiver WLAN-STA-Verbindung
+- getestet ist aktuell der `ESP32-C3`
+
+## Hardware-Hinweis
+
+Aktuell ist dieses Projekt fuer den `ESP32-C3` getestet und darauf ausgelegt.
+
+Andere ESP32-Varianten koennen ebenfalls funktionieren, koennen aber je nach
+Board, Framework-Version oder verfuegbaren Hardware-APIs zusaetzliche
+Anpassungen erfordern.
 
 ## Screenshots
 
@@ -77,7 +86,13 @@ Aktuell ist die Einbindung so gedacht:
 5. In der YAML die Home-Assistant-Entitaeten fuer Leistung und Energie
    eintragen.
 6. Das Projekt kompilieren und auf einen ESP32 flashen.
-7. Die IP des ESP32 in FENECON als `Shelly Plug S Gen3` eintragen.
+7. Im FENECON Portal im `FEMS App Center` die kostenfreie App `Shelly DIY`
+   auswaehlen.
+8. In FENECON keinen Autodetect verwenden, sondern die Einbindung per
+   manueller IP ausfuehren.
+9. Die IP des ESP32 in FENECON als `Shelly Plug S Gen3` eintragen.
+10. Sicherstellen, dass der ESP32 im Heimnetz immer dieselbe IP bekommt,
+    z. B. ueber eine DHCP-Reservierung im Router.
 
 Die Struktur im ESPHome-Konfigurationsordner sieht aktuell also so aus:
 
@@ -110,6 +125,9 @@ Hinweis:
 - Port `80` liefert die Shelly-API
 - `/` zeigt eine kleine Debug-/Statusseite
 - die Seite ist statisch und aktualisiert sich erst beim Reload
+- Autodetect wird aktuell nicht unterstuetzt
+- die Einbindung in FENECON erfolgt deshalb ausschliesslich ueber manuelle
+  Eingabe der IP-Adresse
 - standardmaessig wird die Hardware-MAC des ESP32 verwendet
 - optional kann per YAML ein `mac_override` gesetzt werden
 - `overpower_limit_w` ist per YAML konfigurierbar, Default `20000`
