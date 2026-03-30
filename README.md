@@ -59,19 +59,26 @@ Anpassungen erfordern.
 - `esphome/secrets.example.yaml`
   Beispiel fuer die benoetigten Secrets
 - `esphome/components/fenecon_shelly_emulator/`
-  lokale ESPHome-`external_component` mit der Shelly-Emulation in C++
+  Quellcode der ESPHome-`external_component` mit der Shelly-Emulation in C++
 
 ## Wichtiger Hinweis zur C++-Komponente
 
 Die Shelly-Emulation steckt in einer eigenen C++-Komponente fuer ESPHome.
 
-Aktuell wird sie lokal ueber
-`external_components -> source: type: local -> path: ./components`
-eingebunden.
+Sie wird ueber ESPHome `external_components` direkt aus diesem GitHub-Repository
+bezogen.
 
-Das ist bewusst nur der erste Schritt. In einem zweiten Schritt soll die
-Komponente direkt aus einem GitHub-Repository bezogen werden, damit Nutzer sie
-nicht mehr lokal in den ESPHome-Konfigurationsordner kopieren muessen.
+Die Beispiel-YAML nutzt dafuer:
+
+```yaml
+external_components:
+  - source: github://stefan73/fenecon-shelly-emulator@main
+    components: [fenecon_shelly_emulator]
+    refresh: 1d
+```
+
+Damit muss die C++-Komponente nicht mehr lokal in den ESPHome-Konfigurationsordner
+kopiert werden.
 
 ## Einbindung in ESPHome / Home Assistant
 
@@ -81,10 +88,10 @@ Aktuell ist die Einbindung so gedacht:
    Assistant uebernehmen.
 2. Die Datei `fenecon-shelly-emulator.yaml` in ESPHome anlegen oder dorthin
    kopieren.
-3. Den Ordner `components/fenecon_shelly_emulator/` neben die YAML-Datei legen.
-4. Die Secrets in `secrets.yaml` an das eigene Setup anpassen.
-5. In der YAML die Home-Assistant-Entitaeten fuer Leistung und Energie
+3. Die Secrets in `secrets.yaml` an das eigene Setup anpassen.
+4. In der YAML die Home-Assistant-Entitaeten fuer Leistung und Energie
    eintragen.
+5. ESPHome laedt die C++-Komponente beim Kompilieren direkt aus GitHub.
 6. Das Projekt kompilieren und auf einen ESP32 flashen.
 7. Im FENECON Portal im `FEMS App Center` die kostenfreie App `Shelly DIY`
    auswaehlen.
@@ -94,23 +101,19 @@ Aktuell ist die Einbindung so gedacht:
 10. Sicherstellen, dass der ESP32 im Heimnetz immer dieselbe IP bekommt,
     z. B. ueber eine DHCP-Reservierung im Router.
 
-Die Struktur im ESPHome-Konfigurationsordner sieht aktuell also so aus:
+Minimal benoetigte Struktur im ESPHome-Konfigurationsordner:
 
 ```text
 config/esphome/
   shellyemulator.yaml
   secrets.yaml
-  components/
-    fenecon_shelly_emulator/
-      __init__.py
-      fenecon_shelly_emulator.h
-      fenecon_shelly_emulator.cpp
 ```
 
 ## Beispielkonfiguration
 
 Wichtige Stellen in der YAML:
 
+- unter `external_components` die GitHub-Einbindung der C++-Komponente
 - unter `api` und `ota` muessen die eigenen Secrets eingetragen werden
 - unter `wifi` die WLAN-Daten
 - bei `power_from_ha` die Leistungs-Entitaet aus Home Assistant

@@ -13,10 +13,9 @@ esp32:
     type: arduino
 
 external_components:
-  - source:
-      type: local
-      path: ./components
+  - source: github://stefan73/fenecon-shelly-emulator@main
     components: [fenecon_shelly_emulator]
+    refresh: 1d
 
 logger:
 
