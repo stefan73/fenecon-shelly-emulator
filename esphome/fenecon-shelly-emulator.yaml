@@ -1,0 +1,67 @@
+substitutions:
+  node_name: fenecon-shelly-emulator
+  friendly_name: FENECON Shelly Emulator
+
+esphome:
+  name: ${node_name}
+  friendly_name: ${friendly_name}
+  min_version: 2025.2.0
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: arduino
+
+external_components:
+  - source:
+      type: local
+      path: ./components
+    components: [fenecon_shelly_emulator]
+
+logger:
+
+# HINT: CHECK all secrets - names must match your setup
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "${friendly_name} Fallback"
+    password: "changeme1234"
+
+captive_portal:
+
+sensor:
+  - platform: homeassistant
+    id: power_from_ha
+    # You MUST enter your homeassistant Power entitiy below:
+    entity_id: sensor.example_power_w
+    internal: true
+
+  - platform: homeassistant
+    id: energy_from_ha
+    # You MUST enter your homeassistant Energy entitiy below:
+    entity_id: sensor.example_energy_wh
+    internal: true
+    # If your HA entity reports kWh, uncomment this filter:
+    # filters:
+    #   - multiply: 1000.0
+
+fenecon_shelly_emulator:
+  power_sensor: power_from_ha
+  energy_sensor: energy_from_ha
+  timeout_seconds: 120
+  overpower_limit_w: 20000
+  device_name: "Virtual Plug S Gen3"
+  model: "S3PL-00112EU"
+  app: "PlugSG3"
+  firmware_version: "1.5.1"
+  # Optional: override the hardware MAC if you want a fixed Shelly identity.
+  # mac_override: "E86BEAE6CAFE"
