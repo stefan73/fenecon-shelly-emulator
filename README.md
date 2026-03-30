@@ -80,25 +80,27 @@ external_components:
 Damit muss die C++-Komponente nicht mehr lokal in den ESPHome-Konfigurationsordner
 kopiert werden.
 
+Das Anlegen einer YAML auf Basis der
+[fenecon-shelly-emulator.yaml](esphome/fenecon-shelly-emulator.yaml) und ein
+Editieren der Eintraege langt also zur Installation.
+
 ## Einbindung in ESPHome / Home Assistant
 
 Aktuell ist die Einbindung so gedacht:
 
-1. Die Inhalte aus `esphome/` in den ESPHome-Konfigurationsordner von Home
-   Assistant uebernehmen.
-2. Die Datei `fenecon-shelly-emulator.yaml` in ESPHome anlegen oder dorthin
+1. Die Datei `fenecon-shelly-emulator.yaml` in ESPHome anlegen oder dorthin
    kopieren.
-3. Die Secrets in `secrets.yaml` an das eigene Setup anpassen.
-4. In der YAML die Home-Assistant-Entitaeten fuer Leistung und Energie
+2. Die Secrets in der `fenecon-shelly-emulator.yaml` pruefen.
+3. In der YAML die Home-Assistant-Entitaeten fuer Leistung und Energie
    eintragen.
-5. ESPHome laedt die C++-Komponente beim Kompilieren direkt aus GitHub.
-6. Das Projekt kompilieren und auf einen ESP32 flashen.
-7. Im FENECON Portal im `FEMS App Center` die kostenfreie App `Shelly DIY`
+4. ESPHome laedt die C++-Komponente beim Kompilieren direkt aus GitHub.
+5. Das Projekt kompilieren und auf einen ESP32 flashen.
+6. Im FENECON Portal im `FEMS App Center` die kostenfreie App `Shelly DIY`
    auswaehlen.
-8. In FENECON keinen Autodetect verwenden, sondern die Einbindung per
+7. In FENECON keinen Autodetect verwenden, sondern die Einbindung per
    manueller IP ausfuehren.
-9. Die IP des ESP32 in FENECON als `Shelly Plug S Gen3` eintragen.
-10. Sicherstellen, dass der ESP32 im Heimnetz immer dieselbe IP bekommt,
+8. Die IP des ESP32 in FENECON als `Shelly Plug S Gen3` eintragen.
+9. Sicherstellen, dass der ESP32 im Heimnetz immer dieselbe IP bekommt,
     z. B. ueber eine DHCP-Reservierung im Router.
 
 Minimal benoetigte Struktur im ESPHome-Konfigurationsordner:
@@ -106,7 +108,6 @@ Minimal benoetigte Struktur im ESPHome-Konfigurationsordner:
 ```text
 config/esphome/
   shellyemulator.yaml
-  secrets.yaml
 ```
 
 ## Beispielkonfiguration
