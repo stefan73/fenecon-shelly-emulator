@@ -11,6 +11,10 @@ esp32:
   board: esp32-c3-devkitm-1
   framework:
     type: arduino
+  # For a classic ESP32-WROOM test build, comment the lines above and use:
+  # board: esp32dev
+  # framework:
+  #   type: arduino
 
 external_components:
   - source: github://stefan73/fenecon-shelly-emulator@main

@@ -34,7 +34,7 @@ void FeneconShellyEmulator::setup() {
     });
   }
 
-#ifdef USE_ESP32
+#if defined(USE_ESP32_VARIANT_ESP32C3)
   temperature_sensor_config_t temp_sensor_config = {};
   temp_sensor_config.range_min = 20;
   temp_sensor_config.range_max = 100;
@@ -240,7 +240,7 @@ std::string FeneconShellyEmulator::time_string_() const {
 }
 
 float FeneconShellyEmulator::chip_temperature_c_() const {
-#ifdef USE_ESP32
+#if defined(USE_ESP32_VARIANT_ESP32C3)
   if (this->temperature_sensor_ready_ && this->temperature_sensor_handle_ != nullptr) {
     float temperature_c = 0.0f;
     if (temperature_sensor_get_celsius(this->temperature_sensor_handle_, &temperature_c) == ESP_OK) {
@@ -400,7 +400,9 @@ std::string FeneconShellyEmulator::build_relay_json_() const {
 }
 
 std::string FeneconShellyEmulator::build_status_page_html_() const {
+#if defined(USE_ESP32_VARIANT_ESP32C3)
   const float chip_temperature_c = this->chip_temperature_c_();
+#endif
   std::ostringstream os;
   os << "<!doctype html><html><head><meta charset='utf-8'><title>" << this->device_name_
      << "</title><style>body{font-family:Arial,sans-serif;margin:2rem;line-height:1.5}"
@@ -412,7 +414,9 @@ std::string FeneconShellyEmulator::build_status_page_html_() const {
      << json_float_(this->power_is_fresh_() && this->has_valid_power_() ? this->last_power_w_ : 0.0f, 2) << " W</p>";
   os << "<p><strong>Energy total:</strong> " << json_float_(this->has_valid_energy_() ? this->last_energy_wh_ : 0.0f, 3)
      << " Wh</p>";
+#if defined(USE_ESP32_VARIANT_ESP32C3)
   os << "<p><strong>CPU Temperature:</strong> " << json_float_(chip_temperature_c, 1) << "&deg;C</p>";
+#endif
   os << "<p><strong>HA Data within last " << this->timeout_seconds_ << " sec:</strong> "
      << (this->inputs_are_fresh_() ? "yes" : "no") << "</p>";
   os << "<h2>Endpoints</h2><ul>"

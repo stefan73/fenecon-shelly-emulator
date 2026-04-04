@@ -11,7 +11,9 @@
 #ifdef HTTP_ANY
 #undef HTTP_ANY
 #endif
+#if defined(USE_ESP32_VARIANT_ESP32C3)
 #include <driver/temperature_sensor.h>
+#endif
 #include <esp_mac.h>
 #include <WebServer.h>
 #include <WiFi.h>
@@ -88,8 +90,10 @@ class FeneconShellyEmulator : public Component {
 #ifdef USE_ESP32
   std::unique_ptr<WebServer> api_server_;
   bool servers_started_{false};
+#if defined(USE_ESP32_VARIANT_ESP32C3)
   temperature_sensor_handle_t temperature_sensor_handle_{nullptr};
   bool temperature_sensor_ready_{false};
+#endif
 #endif
 };
 
